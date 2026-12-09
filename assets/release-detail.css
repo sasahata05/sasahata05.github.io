@@ -10,3 +10,7 @@
 .tracklist{list-style:none;margin:14px 0 0;padding:0}.tracklist li{display:grid;grid-template-columns:25px minmax(0,1fr) auto auto;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);font-size:14px;padding:6px 0}.tracklist li:last-child{border-bottom:0}.track-number,.track-duration{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}.track-name{overflow-wrap:anywhere}.track-mv{font-size:11px;white-space:nowrap;padding:6px 9px;border:1px solid var(--line);min-height:36px;display:inline-flex;align-items:center;justify-content:center}.track-mv:hover{background:var(--mist)}@media(max-width:700px){.tracklist li{gap:8px;grid-template-columns:20px minmax(0,1fr) auto auto;font-size:13px}.track-mv{padding:6px 7px}}
 
 .detail-title.detail-title-ja{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-weight:400;letter-spacing:.045em}
+
+/* Release introduction: original copy, without a redundant heading. */
+.detail-intro{padding:0 0 28px}.detail-intro p{font-size:14px;line-height:2.1;white-space:pre-line;overflow-wrap:anywhere;color:var(--ink)}
+@media(max-width:700px){.detail-intro{padding-bottom:24px}.detail-intro p{font-size:13px}}

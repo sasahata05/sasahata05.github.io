@@ -173,6 +173,19 @@ html{scroll-padding-top:calc(var(--header-offset) + 12px)}
 }
 @media(max-width:350px){.latest-section .home-release{grid-template-columns:92px minmax(0,1fr);gap:12px}.home-release-links{gap:0 8px}.home-release-links a{font-size:9px}}
 
+
+/* A light editorial transition within HOME, not another menu boundary. */
+.home-hero{padding-bottom:clamp(24px,4vw,48px)}
+.latest-section{border-top:0;padding-top:0;padding-bottom:clamp(42px,6vw,70px)}
+.latest-section #latest-heading{font:500 11px/1.5 "Helvetica Neue",Arial,sans-serif;letter-spacing:.17em;color:var(--sub);margin:0 0 14px}
+.latest-section .home-release{grid-template-columns:clamp(114px,16vw,172px) minmax(0,1fr);gap:clamp(18px,3vw,36px)}
+@media(max-width:700px){
+ .home-hero{padding-bottom:28px}
+ .latest-section{padding-top:0;padding-bottom:40px}
+ .latest-section #latest-heading{font-size:10px;margin-bottom:13px}
+ .latest-section .home-release{grid-template-columns:clamp(92px,29vw,114px) minmax(0,1fr);gap:15px}
+}
+
 </style></head>
 <body id="top">
 <header class="header"><div class="wrap header-inner"><a class="brand" href="#top" aria-label="sasahata0.5 ホーム"><img src="assets/wordmark.svg" alt="sasahata0.5" width="401" height="54"></a><nav class="nav" aria-label="メインメニュー"><a href="#news">NEWS</a><a href="#live">LIVE</a><a href="#music">MUSIC</a><a href="#video">VIDEO</a><a href="#bio">BIO</a><a href="#contact">CONTACT</a></nav></div></header>

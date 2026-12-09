@@ -125,6 +125,21 @@ html{scroll-padding-top:calc(var(--header-offset) + 12px)}
  .contact-follow{padding-top:0}
 }
 
+
+/* Compact, right-aligned pill controls for secondary archives. */
+:is(.archive,.mv-more,.live-past,.news-more)>summary{
+  margin-inline:auto 0;min-width:0;min-height:44px;gap:9px;padding:7px 15px;
+  border-radius:999px;font-size:10px;letter-spacing:.085em;color:#53616b;
+  border-color:#c5cdd3;background:transparent
+}
+:is(.archive,.mv-more,.live-past,.news-more)>summary::after{
+  width:13px;height:13px;font-size:16px;line-height:1
+}
+.live-year>summary{border-radius:999px;min-width:0;gap:12px;font-size:13px;padding-inline:14px}
+@media(max-width:700px){
+  :is(.archive,.mv-more,.live-past,.news-more)>summary{min-width:0;min-height:44px;padding:7px 13px;font-size:10px;gap:8px}
+}
+
 </style></head>
 <body id="top">
 <header class="header"><div class="wrap header-inner"><a class="brand" href="#top" aria-label="sasahata0.5 ホーム"><img src="assets/wordmark.svg" alt="sasahata0.5" width="401" height="54"></a><nav class="nav" aria-label="メインメニュー"><a href="#news">NEWS</a><a href="#live">LIVE</a><a href="#music">MUSIC</a><a href="#video">VIDEO</a><a href="#bio">BIO</a><a href="#contact">CONTACT</a></nav></div></header>

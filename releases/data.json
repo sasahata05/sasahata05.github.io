@@ -160,5 +160,91 @@
       "Mastering Engineer: jiro yoshida",
       "Artwork: tokuyuki"
     ]
+  },
+  {
+    "slug": "luculia",
+    "name": "luculia",
+    "date": "2024.11.20",
+    "format": "Digital Single",
+    "duration": "10:06",
+    "size": 400,
+    "artwork": "luculia.webp",
+    "archive": true,
+    "links": {
+      "Spotify": "https://open.spotify.com/album/51Ir48HAYYl3Eu300WdeJO",
+      "Apple Music": "https://music.apple.com/jp/album/luculia-single/1774527853?l=en&ls=1&app=music",
+      "Other Streaming Services": "https://big-up.style/fXLGgLkDF1"
+    },
+    "tracks": [
+      {
+        "name": "サクラガオカ",
+        "duration": "3:02",
+        "mv": "https://youtu.be/L8wZvPvNwjc?si=bJgJO1yeka3jaWtj"
+      },
+      {
+        "name": "nonsense",
+        "duration": "4:09",
+        "mv": "https://youtu.be/ibKiLh_xMhg"
+      },
+      {
+        "name": "idiot",
+        "duration": "2:55",
+        "mv": "https://youtu.be/ApiBNwwKayk?si=7hxL5piXrDdUtxg4"
+      }
+    ]
+  },
+  {
+    "slug": "statice",
+    "name": "statice",
+    "date": "2021.12.13",
+    "format": "EP",
+    "duration": "16:34",
+    "size": 400,
+    "artwork": "statice.webp",
+    "archive": true,
+    "links": {
+      "Spotify": "https://open.spotify.com/album/0vpKQ0gFP8CIXnKjtjCl4R",
+      "Apple Music": "https://music.apple.com/jp/album/statice-ep/1600438232?l=en&ls=1&app=music",
+      "Other Streaming Services": "https://big-up.style/pxdHdWbk1V"
+    },
+    "tracks": [
+      {
+        "name": "lake",
+        "duration": "3:08"
+      },
+      {
+        "name": "crave",
+        "duration": "4:37"
+      },
+      {
+        "name": "september note",
+        "duration": "3:56"
+      },
+      {
+        "name": "imitation",
+        "duration": "4:53"
+      }
+    ]
+  },
+  {
+    "slug": "roll",
+    "name": "ロール",
+    "date": "2021.01",
+    "format": "Digital Single",
+    "duration": "4:22",
+    "size": 400,
+    "artwork": "roll.webp",
+    "archive": true,
+    "links": {
+      "Spotify": "https://open.spotify.com/album/7uVu6rvJ3rvfzJLU2rv9fE",
+      "Apple Music": "https://music.apple.com/jp/album/%E3%83%AD%E3%83%BC%E3%83%AB-single/1548464075?l=en&ls=1&app=music",
+      "Other Streaming Services": "https://big-up.style/CKC1pHhtg3"
+    },
+    "tracks": [
+      {
+        "name": "ロール",
+        "duration": "4:22"
+      }
+    ]
   }
 ]

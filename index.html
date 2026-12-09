@@ -187,11 +187,10 @@ html{scroll-padding-top:calc(var(--header-offset) + 12px)}
 }
 
 
-/* Tonal treatment only: preserve clean, sharp photographic edges. */
+/* Opacity only: retain the original photographic colors and edges. */
 .live-atmosphere,.bio-live-photo{background:var(--white)}
-.live-atmosphere img,.bio-live-photo img{display:block;-webkit-mask-image:none;mask-image:none;border:0;box-shadow:none}
-.live-atmosphere img{opacity:.86;filter:saturate(.80) contrast(.94)}
-.bio-live-photo img{opacity:.87;filter:saturate(.78) contrast(.94)}
+.live-atmosphere img,.bio-live-photo img{display:block;-webkit-mask-image:none;mask-image:none;border:0;box-shadow:none;filter:none;opacity:.85}
+
 
 
 </style></head>

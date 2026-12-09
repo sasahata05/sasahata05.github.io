@@ -194,6 +194,15 @@ html{scroll-padding-top:calc(var(--header-offset) + 12px)}
 
 
 
+
+/* Keep thumbnail grids compact; give every active YouTube player its minimum viewport. */
+.mv-frame.is-playing{min-height:200px;background:#000}
+.mv-frame.is-playing iframe{min-height:200px}
+@media(max-width:700px){
+ .mv-grid>.mv-card.is-playing{grid-column:1/-1}
+ .mv-frame.is-playing{min-height:200px}
+}
+
 </style></head>
 <body id="top">
 <header class="header"><div class="wrap header-inner"><a class="brand" href="#top" aria-label="sasahata0.5 ホーム"><img src="assets/wordmark.svg" alt="sasahata0.5" width="401" height="54"></a><nav class="nav" aria-label="メインメニュー"><a href="#news">NEWS</a><a href="#live">LIVE</a><a href="#music">MUSIC</a><a href="#video">VIDEO</a><a href="#bio">BIO</a><a href="#contact">CONTACT</a></nav></div></header>
@@ -211,19 +220,38 @@ html{scroll-padding-top:calc(var(--header-offset) + 12px)}
 (function(){
  const section=document.getElementById('video');if(!section)return;
  let active=null;
- function restore(){if(active){active.iframe.remove();active.link.hidden=false;active.link.style.display='';active=null;}}
+ function restore(){
+  if(!active)return;
+  active.iframe.remove();
+  active.frame.classList.remove('is-playing');
+  active.card.classList.remove('is-playing');
+  active.link.hidden=false;active.link.style.display='';
+  active=null;
+ }
  section.addEventListener('click',function(event){
- const link=event.target.closest('.mv-trigger');if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
- event.preventDefault();restore();
- const iframe=document.createElement('iframe');
- iframe.title=link.dataset.title+' Music Video';
- iframe.src='https://www.youtube-nocookie.com/embed/'+link.dataset.video+'?autoplay=1&playsinline=1&rel=0';
- iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
- iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
- link.hidden=true;link.style.display='none';link.parentElement.appendChild(iframe);
- active={link:link,iframe:iframe};iframe.focus();
+  const link=event.target.closest('.mv-trigger');
+  if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const frame=link.closest('.mv-frame'),card=link.closest('.mv-card');
+  const id=link.dataset.video;
+  if(!frame||!card||!id||!/^[-\w]{11}$/.test(id))return;
+  event.preventDefault();
+  restore();
+  card.classList.add('is-playing');frame.classList.add('is-playing');
+  const iframe=document.createElement('iframe');
+  iframe.title=link.dataset.title+' Music Video';
+  iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+  iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+  iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
+  link.hidden=true;link.style.display='none';frame.appendChild(iframe);
+  active={link,iframe,frame,card};
+  iframe.focus({preventScroll:true});
+  if(window.matchMedia('(max-width: 700px)').matches){
+   frame.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+  }
  });
  const more=document.getElementById('more-videos');
- more.addEventListener('toggle',function(){if(!more.open&&active&&more.contains(active.link))restore();});
+ if(more)more.addEventListener('toggle',function(){
+  if(!more.open&&active&&more.contains(active.link))restore();
+ });
 })();
 </script><script src="assets/live.js" defer></script><script src="assets/news.js" defer></script><script src="assets/section-nav.js" defer></script></body></html>

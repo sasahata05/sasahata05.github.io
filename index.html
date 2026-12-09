@@ -187,21 +187,12 @@ html{scroll-padding-top:calc(var(--header-offset) + 12px)}
 }
 
 
-/* Blend the two live photographs into the white editorial canvas. */
+/* Tonal treatment only: preserve clean, sharp photographic edges. */
 .live-atmosphere,.bio-live-photo{background:var(--white)}
-.live-atmosphere img,.bio-live-photo img{
- display:block;
- -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 7%,#000 90%,transparent 100%);
- mask-image:linear-gradient(to bottom,transparent 0%,#000 7%,#000 90%,transparent 100%);
-}
+.live-atmosphere img,.bio-live-photo img{display:block;-webkit-mask-image:none;mask-image:none;border:0;box-shadow:none}
 .live-atmosphere img{opacity:.86;filter:saturate(.80) contrast(.94)}
 .bio-live-photo img{opacity:.87;filter:saturate(.78) contrast(.94)}
-@media(max-width:700px){
- .live-atmosphere img,.bio-live-photo img{
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 6%,#000 91%,transparent 100%);
-  mask-image:linear-gradient(to bottom,transparent 0%,#000 6%,#000 91%,transparent 100%);
- }
-}
+
 
 </style></head>
 <body id="top">

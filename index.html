@@ -195,19 +195,13 @@ html{scroll-padding-top:calc(var(--header-offset) + 12px)}
 
 
 
-/* Keep thumbnail grids compact; give every active YouTube player its minimum viewport. */
-.mv-frame.is-playing{min-height:200px;background:#000}
-.mv-frame.is-playing iframe{min-height:200px}
-@media(max-width:700px){
- .mv-grid>.mv-card.is-playing{grid-column:1/-1}
- .mv-frame.is-playing{min-height:200px}
-}
+
 
 /* Compact spacing after removing redundant captions. */
 .bio-grid .bio-name{margin-top:0}
 .latest-section .home-release-info h3{margin-top:0}
 
-/* Secondary MVs play in a centered, dismissible native dialog. */
+/* All MVs play in a centered, dismissible native dialog. */
 html.mv-modal-open{overflow:hidden}
 .mv-dialog{position:fixed;inset:0;margin:auto;width:min(900px,calc(100vw - 32px),max(200px,calc((100dvh - 76px)*1.7778)));max-width:calc(100vw - 24px);max-height:calc(100dvh - 16px);padding:0;border:0;background:transparent;color:#fff;overflow:auto;overscroll-behavior:contain}
 .mv-dialog::backdrop{background:rgba(12,14,16,.88)}
@@ -235,17 +229,10 @@ html.mv-modal-open{overflow:hidden}
 <footer class="footer"><span>© sasahata0.5</span><a href="#top">BACK TO TOP ↑</a></footer></div></main><script>function openArchiveFromHash(){if(location.hash==="#archive"){const el=document.getElementById("archive");if(el)el.open=true;}}openArchiveFromHash();window.addEventListener("hashchange",openArchiveFromHash);</script><script>
 (function(){
  const section=document.getElementById('video'),dialog=document.getElementById('mv-dialog');
- if(!section)return;
- const player=dialog?.querySelector('.mv-dialog-player'),closeButton=dialog?.querySelector('.mv-dialog-close'),title=dialog?.querySelector('.mv-dialog-title');
- let active=null,opener=null;
- function restore(){
-  if(!active)return;
-  active.iframe.remove();
-  active.frame.classList.remove('is-playing');
-  active.card.classList.remove('is-playing');
-  active.link.hidden=false;active.link.style.display='';
-  active=null;
- }
+ if(!section||!dialog||typeof dialog.showModal!=='function')return;
+ const player=dialog.querySelector('.mv-dialog-player'),closeButton=dialog.querySelector('.mv-dialog-close'),title=dialog.querySelector('.mv-dialog-title');
+ if(!player||!closeButton||!title)return;
+ let opener=null;
  function makePlayer(link){
   const iframe=document.createElement('iframe');
   iframe.title=link.dataset.title+' Music Video';
@@ -260,36 +247,24 @@ html.mv-modal-open{overflow:hidden}
   const previous=opener;opener=null;
   if(previous?.isConnected)previous.focus({preventScroll:true});
  }
- if(dialog&&player&&closeButton){
-  closeButton.addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',clearModal);
-  dialog.addEventListener('click',event=>{
-   if(event.target!==dialog)return;
-   const r=dialog.getBoundingClientRect();
-   if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
-  });
- }
+ closeButton.addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',clearModal);
+ dialog.addEventListener('click',event=>{
+  if(event.target!==dialog)return;
+  const r=dialog.getBoundingClientRect();
+  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
+ });
  section.addEventListener('click',function(event){
   const link=event.target.closest('.mv-trigger');
   if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  const frame=link.closest('.mv-frame'),card=link.closest('.mv-card'),id=link.dataset.video;
-  if(!frame||!card||!id||!/^[-\w]{11}$/.test(id))return;
-  const featured=card.classList.contains('mv-featured');
-  if(!featured&&(!dialog||!player||!title||typeof dialog.showModal!=='function'))return;
-  event.preventDefault();restore();
-  if(!featured){
-   opener=link;title.textContent=link.dataset.title;
-   try{dialog.showModal();}catch(e){opener=null;location.href=link.href;return;}
-   document.documentElement.classList.add('mv-modal-open');
-   player.replaceChildren(makePlayer(link));
-   closeButton.focus({preventScroll:true});
-   return;
-  }
-  card.classList.add('is-playing');frame.classList.add('is-playing');
-  const iframe=makePlayer(link);
-  link.hidden=true;link.style.display='none';frame.appendChild(iframe);
-  active={link,iframe,frame,card};
-  iframe.focus({preventScroll:true});
+  const id=link.dataset.video;
+  if(!id||!/^[-\w]{11}$/.test(id))return;
+  event.preventDefault();
+  opener=link;title.textContent=link.dataset.title;
+  try{dialog.showModal();}catch(e){opener=null;location.href=link.href;return;}
+  document.documentElement.classList.add('mv-modal-open');
+  player.replaceChildren(makePlayer(link));
+  closeButton.focus({preventScroll:true});
  });
 })();
 </script><script src="assets/live.js" defer></script><script src="assets/news.js" defer></script><script src="assets/section-nav.js" defer></script></body></html>

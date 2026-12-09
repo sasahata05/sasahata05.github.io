@@ -186,6 +186,23 @@ html{scroll-padding-top:calc(var(--header-offset) + 12px)}
  .latest-section .home-release{grid-template-columns:clamp(92px,29vw,114px) minmax(0,1fr);gap:15px}
 }
 
+
+/* Blend the two live photographs into the white editorial canvas. */
+.live-atmosphere,.bio-live-photo{background:var(--white)}
+.live-atmosphere img,.bio-live-photo img{
+ display:block;
+ -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 7%,#000 90%,transparent 100%);
+ mask-image:linear-gradient(to bottom,transparent 0%,#000 7%,#000 90%,transparent 100%);
+}
+.live-atmosphere img{opacity:.86;filter:saturate(.80) contrast(.94)}
+.bio-live-photo img{opacity:.87;filter:saturate(.78) contrast(.94)}
+@media(max-width:700px){
+ .live-atmosphere img,.bio-live-photo img{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 6%,#000 91%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 6%,#000 91%,transparent 100%);
+ }
+}
+
 </style></head>
 <body id="top">
 <header class="header"><div class="wrap header-inner"><a class="brand" href="#top" aria-label="sasahata0.5 ホーム"><img src="assets/wordmark.svg" alt="sasahata0.5" width="401" height="54"></a><nav class="nav" aria-label="メインメニュー"><a href="#news">NEWS</a><a href="#live">LIVE</a><a href="#music">MUSIC</a><a href="#video">VIDEO</a><a href="#bio">BIO</a><a href="#contact">CONTACT</a></nav></div></header>

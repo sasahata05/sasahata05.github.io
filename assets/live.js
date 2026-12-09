@@ -21,7 +21,7 @@
  function render(shows){
   const today=todayJST(),past=shows.filter(s=>(s.endDate||s.date)<today).sort((a,b)=>b.date.localeCompare(a.date)),next=shows.filter(s=>(s.endDate||s.date)>=today).sort((a,b)=>a.date.localeCompare(b.date));
   upcoming.replaceChildren(el("p","micro live-kicker","Upcoming shows"));
-  if(next.length)next.forEach(s=>upcoming.append(upcomingCard(s)));else upcoming.append(el("p","live-empty","次回のライブ情報は決まり次第お知らせします。"));
+  if(next.length)next.forEach(s=>upcoming.append(upcomingCard(s)));else upcoming.append(el("p","live-empty","次回公演：未発表"));
   history.replaceChildren();
   const years=[...new Set(past.map(s=>s.date.slice(0,4)))];
   if(!years.length)history.append(el("p","live-empty","出演履歴は準備中です。"));

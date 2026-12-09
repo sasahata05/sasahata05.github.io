@@ -132,5 +132,33 @@
       "Mastering Engineer: jiro yoshida",
       "Artwork: tokuyuki"
     ]
+  },
+  {
+    "slug": "white-room",
+    "name": "WHITE ROOM",
+    "date": "2025.11.19",
+    "size": 400,
+    "artwork": "white-room.webp",
+    "tracks": [
+      "WHITE ROOM"
+    ],
+    "duration": "3:48",
+    "links": {
+      "Spotify": "https://open.spotify.com/album/5lQFRc3C91ayS5WuiQAxHr",
+      "Apple Music": "https://music.apple.com/jp/album/white-room-single/1850878354?l=en&ls=1&app=music",
+      "Other Streaming Services": "https://big-up.style/KP8QRHdfiF",
+      "Music Video": "https://youtu.be/PVDtZLinw9U"
+    },
+    "about": "オルタナティブ、シューゲイザーにより傾倒したシングル「WHITE ROOM」。\n\n夢と現実、理想と虚像の狭間で逃避と純真が葛藤する。真っ白な部屋から紡がれた過去の物語。",
+    "lyrics": "遊び疲れ\n指ほどいて\n君はどこへ\n眠気覚まし\n\n白い魔法をかけて\n\n夢見すぎて\n笑い疲れ\n君はどこへ\n眠気覚まし\n\n誰も知らない場所へ\n足跡響く\n\n遠ざかって\n頬染めて\n愛を知って\n遠ざかって\n頬染めて\n愛を知っていたのは\n\n変わり過ぎて\n夢も終わり\n足ほどいて\n君はどこへ\n\n2人知らない歌を\n吐いては消した\n\n遠ざかって\n頬染めて\n愛を知って\n遠ざかって\n頬染めて\n愛を知っていたのは\n君だけ\n君だけ？\n君だっけ？",
+    "credits": [
+      "Lyrics: joe",
+      "Music: joe",
+      "Arrangement: ササハタ0.5",
+      "Recording Engineer: shozen",
+      "Recording & Mixing Engineer: jiro yoshida",
+      "Mastering Engineer: jiro yoshida",
+      "Artwork: tokuyuki"
+    ]
   }
 ]

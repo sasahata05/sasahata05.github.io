@@ -1,6 +1,7 @@
 (function liveInit(){
  const upcoming=document.getElementById("live-upcoming"),history=document.getElementById("live-history"),dialog=document.getElementById("live-flyer-dialog"),full=document.getElementById("live-flyer-full");
  if(!upcoming||!history)return;
+ const social=document.getElementById("live-social");
  const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;};
  const dateText=s=>s.replace(/-/g,".");
  const dateNode=(date,cls)=>{const n=el("time",cls,dateText(date));n.dateTime=date;return n;};
@@ -21,7 +22,8 @@
  function render(shows){
   const today=todayJST(),past=shows.filter(s=>(s.endDate||s.date)<today).sort((a,b)=>b.date.localeCompare(a.date)),next=shows.filter(s=>(s.endDate||s.date)>=today).sort((a,b)=>a.date.localeCompare(b.date));
   upcoming.replaceChildren(el("p","micro live-kicker","Upcoming shows"));
-  if(next.length)next.forEach(s=>upcoming.append(upcomingCard(s)));else upcoming.append(el("p","live-empty","次回公演：未発表"));
+  if(social)social.hidden=next.length>0;
+  if(next.length)next.forEach(s=>upcoming.append(upcomingCard(s)));else upcoming.append(el("p","live-empty","Coming soon..."));
   history.replaceChildren();
   const years=[...new Set(past.map(s=>s.date.slice(0,4)))];
   if(!years.length)history.append(el("p","live-empty","出演履歴は準備中です。"));
@@ -30,5 +32,5 @@
  let opener=null;
  upcoming.addEventListener("click",event=>{const a=event.target.closest("a[data-flyer]");if(!a||!dialog||typeof dialog.showModal!=="function"||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();opener=a;full.src=a.dataset.flyer;full.alt=a.querySelector("img")?.alt||"公演フライヤー";dialog.showModal();});
  if(dialog){dialog.querySelector("button").addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener("close",()=>{full.removeAttribute("src");opener?.focus();opener=null;});}
- fetch("live/data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("live data");return r.json();}).then(data=>{if(!Array.isArray(data.shows)||data.shows.some(s=>!/^\d{4}-\d{2}-\d{2}$/.test(s.date)||!s.title||!s.venue))throw Error("invalid live data");render(data.shows);let previous=todayJST();document.addEventListener("visibilitychange",()=>{const current=todayJST();if(!document.hidden&&current!==previous){previous=current;render(data.shows);}});}).catch(()=>{upcoming.replaceChildren(el("p","micro live-kicker","Upcoming shows"),el("p","live-empty","ライブ情報を取得できませんでした。最新情報は公式SNSでご確認ください。"));history.replaceChildren(el("p","live-loading","出演履歴を取得できませんでした。"));});
+ fetch("live/data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("live data");return r.json();}).then(data=>{if(!Array.isArray(data.shows)||data.shows.some(s=>!/^\d{4}-\d{2}-\d{2}$/.test(s.date)||!s.title||!s.venue))throw Error("invalid live data");render(data.shows);let previous=todayJST();document.addEventListener("visibilitychange",()=>{const current=todayJST();if(!document.hidden&&current!==previous){previous=current;render(data.shows);}});}).catch(()=>{if(social)social.hidden=false;upcoming.replaceChildren(el("p","micro live-kicker","Upcoming shows"),el("p","live-empty","ライブ情報を取得できませんでした。最新情報は公式SNSでご確認ください。"));history.replaceChildren(el("p","live-loading","出演履歴を取得できませんでした。"));});
 })();

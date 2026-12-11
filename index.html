@@ -225,8 +225,6 @@ html{scroll-padding-top:calc(var(--header-offset) + 12px)}
 
 /* Desktop photography stays atmospheric without dominating the page. */
 @media(min-width:701px){
- /* 800px content measure, identical across the header, HOME and every section. */
- .wrap{max-width:880px;padding-inline:40px}
  .home-visual,.live-atmosphere,.bio-live-photo,.mv-feature,.mv-secondary{width:100%;max-width:none;margin-inline:auto}
  .home-hero{padding-top:clamp(20px,3vw,36px)}
 }
@@ -242,7 +240,8 @@ html{scroll-padding-top:calc(var(--header-offset) + 12px)}
 .contact-copy:focus-visible{outline:2px solid #677b8b;outline-offset:3px}
 @media(max-width:350px){.contact-email-row{gap:5px}.contact-email-row .contact-mail-link{padding-inline:8px;gap:6px;font-size:12px}.contact-copy{min-width:44px;padding-inline:6px}}
 
-</style></head>
+</style>
+<link rel="stylesheet" href="assets/site-layout.css?v=20261211-760"></head>
 <body id="top">
 <header class="header"><div class="wrap header-inner"><a class="brand" href="#top" aria-label="sasahata0.5 ホーム"><img src="assets/wordmark.svg" alt="sasahata0.5" width="401" height="54"></a><nav class="nav" aria-label="メインメニュー"><a href="#news">NEWS</a><a href="#live">LIVE</a><a href="#music">MUSIC</a><a href="#video">VIDEO</a><a href="#bio">BIO</a><a href="#contact">CONTACT</a></nav></div></header>
 <main>

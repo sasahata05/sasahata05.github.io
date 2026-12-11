@@ -36,4 +36,4 @@
 .detail-title.detail-title-long{font-size:clamp(26px,4.2vw,50px);font-size:clamp(26px,12cqi,54px);letter-spacing:-.035em;white-space:nowrap;overflow-wrap:normal}
 
 /* Match the homepage desktop content measure and navigation edges. */
-@media(min-width:701px){.wrap,.detail-page{max-width:880px;padding-inline:40px}.detail-body{max-width:none}}
+@media(min-width:701px){.detail-body{max-width:none}}

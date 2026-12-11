@@ -1,0 +1,5 @@
+/* Site-wide content measure. Keep the main and release pages aligned. */
+@media(min-width:701px){
+  .wrap{max-width:840px;padding-inline:40px}
+  .wrap.detail-page{max-width:840px;padding-inline:40px}
+}

@@ -225,10 +225,10 @@ html{scroll-padding-top:calc(var(--header-offset) + 12px)}
 
 /* Desktop photography stays atmospheric without dominating the page. */
 @media(min-width:701px){
- .home-visual{max-width:800px}
+ /* 800px content measure, identical across the header, HOME and every section. */
+ .wrap{max-width:880px;padding-inline:40px}
+ .home-visual,.live-atmosphere,.bio-live-photo,.mv-feature,.mv-secondary{width:100%;max-width:none;margin-inline:auto}
  .home-hero{padding-top:clamp(20px,3vw,36px)}
- .live-atmosphere{max-width:760px;margin-inline:auto}
- .bio-live-photo{max-width:760px}
 }
 /* Use a Japanese-capable family for mixed-script reading text. */
 .news-row,.news-text,.news-meta,.bio-copy,.live-event-body,.live-history-row{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,"Yu Gothic",sans-serif;font-weight:400;font-synthesis:none}

@@ -13,3 +13,6 @@ html.mv-modal-open{overflow:hidden}
 
 /* Match Japanese video titles to the site catalogue rather than serif fallback. */
 .mv-dialog-title.mv-title-ja{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-weight:400;letter-spacing:.025em;font-size:clamp(16px,2.1vw,23px)}
+
+.mv-dialog-youtube{display:inline-flex;align-items:center;min-height:44px;padding-block:0}
+.mv-dialog-player{min-height:0}

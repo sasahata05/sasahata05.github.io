@@ -3,3 +3,22 @@
   .wrap{max-width:840px;padding-inline:40px}
   .wrap.detail-page{max-width:840px;padding-inline:40px}
 }
+
+/* Accessible controls; preserve the approved visual layout. */
+.skip-link{position:fixed;top:8px;left:8px;z-index:100;padding:10px 14px;background:#fcfcfc;color:#282b2d;border:1px solid #677b8b;transform:translateY(-160%);font-size:13px}
+.skip-link:focus{transform:none}
+button:focus-visible,summary:focus-visible{outline:2px solid #677b8b;outline-offset:3px}
+.footer a[href="#top"],.detail-page .back,.track-mv,.live-social .inline{display:inline-flex;align-items:center;min-height:44px}
+.detail-page .back{margin-bottom:6px}
+.footer{align-items:center}
+.mv-youtube{display:inline-flex;align-items:center;min-height:44px;padding-block:0}
+@media(max-width:700px){
+ .nav a{min-height:44px;flex:1 1 auto;padding-inline:2px}
+ .detail-page .back{margin-bottom:6px}
+ .live-flyer-close{width:44px;height:44px}
+}
+@media(max-width:300px){
+ .nav{flex-wrap:wrap;justify-content:center}
+ .nav a{flex:0 0 auto;padding-inline:6px}
+ .detail-grid .detail-title{white-space:normal;overflow-wrap:anywhere}
+}

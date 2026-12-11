@@ -37,3 +37,32 @@
 
 /* Match the homepage desktop content measure and navigation edges. */
 @media(min-width:701px){.detail-body{max-width:none}}
+
+/* Compact release overview: preserve the shared header and content edges. */
+.detail-page{padding-top:24px;padding-bottom:48px}
+.back{margin-bottom:18px}
+.detail-grid{grid-template-columns:clamp(180px,27vw,240px) minmax(0,1fr);gap:clamp(22px,3.5vw,32px);align-items:start}
+.detail-art{max-width:240px}
+.detail-grid .detail-title{font-size:clamp(26px,4.2vw,42px);font-size:clamp(24px,11cqi,42px);letter-spacing:-.035em;line-height:1.15;white-space:nowrap;overflow-wrap:normal;margin:5px 0 8px}
+.detail-grid .detail-title.detail-title-ja{letter-spacing:.045em}
+.detail-links{margin-top:15px;gap:6px}
+.detail-links a{padding:8px 12px;min-height:44px;font-size:12px}
+.detail-links .service-label{gap:9px}
+.detail-links .service-label svg{width:19px;height:19px}
+.detail-body{margin-top:28px}
+.detail-intro{padding-bottom:20px}
+.detail-block{padding:13px 0}
+@media(min-width:800px){
+ .detail-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .detail-links a{gap:8px;padding-inline:10px}
+ .detail-links .service-label{overflow-wrap:anywhere}
+}
+@media(max-width:700px){
+ .detail-page{padding-top:20px;padding-bottom:40px}
+ .detail-grid{grid-template-columns:1fr;gap:18px}
+ .detail-art{width:min(100%,260px);max-width:260px;margin-inline:auto}
+ .detail-grid .detail-title{font-size:clamp(26px,8vw,36px);font-size:clamp(24px,11cqi,36px)}
+ .detail-links{margin-top:14px}
+ .detail-body{margin-top:24px}
+ .detail-intro{padding-bottom:18px}
+}

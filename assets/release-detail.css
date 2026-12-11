@@ -29,3 +29,8 @@
 .detail-block summary{min-height:44px}
 @media(max-width:700px){.header-inner{padding-block:10px 4px;min-height:0}.brand{width:150px;margin-bottom:2px}.nav{gap:0;justify-content:space-between;font-size:10px;letter-spacing:.025em}.nav a{min-height:38px;padding:7px 0}.nav a:after{bottom:3px}.detail-page{padding-top:24px}}
 @media(max-width:350px){.nav{font-size:9px;letter-spacing:0}}
+
+/* A consistent regular weight for Japanese and Latin body copy. */
+.detail-intro p,.detail-block .lyric,.detail-credits,.tracklist,.detail-date,.detail-links{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,"Yu Gothic",sans-serif;font-weight:400;font-synthesis:none}
+.detail-grid>div{min-width:0;container-type:inline-size}
+.detail-title.detail-title-long{font-size:clamp(26px,4.2vw,50px);font-size:clamp(26px,12cqi,54px);letter-spacing:-.035em;white-space:nowrap;overflow-wrap:normal}

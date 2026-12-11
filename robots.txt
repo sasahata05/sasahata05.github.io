@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /scripts/
+Disallow: /releases/template.html
+Sitemap: https://sasahata05.github.io/sitemap.xml

@@ -10,3 +10,6 @@ html.mv-modal-open{overflow:hidden}
 .mv-dialog-player iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
 @media(max-width:700px){.mv-dialog{width:min(calc(100vw - 24px),max(200px,calc((100dvh - 76px)*1.7778)))}}
 .mv-dialog-actions{display:flex;align-items:center;gap:8px;flex:none}.mv-dialog-youtube{font-size:11px;color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding:8px 0}
+
+/* Match Japanese video titles to the site catalogue rather than serif fallback. */
+.mv-dialog-title.mv-title-ja{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-weight:400;letter-spacing:.025em;font-size:clamp(16px,2.1vw,23px)}

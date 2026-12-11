@@ -31,6 +31,7 @@
   const id=videoId(link);if(!id)return;
   const name=link.dataset.title||link.closest('.tracklist li')?.querySelector('.track-name')?.textContent||document.querySelector('.detail-title')?.textContent||document.getElementById('latest')?.textContent||'Music Video';
   event.preventDefault();opener=link;title.textContent=name.trim();
+  title.classList.toggle('mv-title-ja',/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(name));
   youtube.href='https://www.youtube.com/watch?v='+id;
   try{dialog.showModal();}catch{opener=null;location.href=link.href;return;}
   document.documentElement.classList.add('mv-modal-open');

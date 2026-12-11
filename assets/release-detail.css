@@ -14,3 +14,18 @@
 /* Release introduction: original copy, without a redundant heading. */
 .detail-intro{padding:0 0 28px}.detail-intro p{font-size:14px;line-height:2.1;white-space:pre-line;overflow-wrap:anywhere;color:var(--ink)}
 @media(max-width:700px){.detail-intro{padding-bottom:24px}.detail-intro p{font-size:13px}}
+
+/* Same navigation and spacing as the official homepage. */
+.header{position:sticky;top:0;z-index:30;background:rgba(252,252,252,.97);border-bottom:1px solid #cdd4d9;box-shadow:0 2px 12px #252e3906;backdrop-filter:blur(12px)}
+.header-inner{min-height:70px}
+.nav{font-size:11px;letter-spacing:.065em;gap:clamp(12px,2.2vw,28px)}
+.nav a{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;color:#636c74;padding:8px 0;font-weight:500;white-space:nowrap}
+.nav a:after{position:absolute;content:"";height:2px;bottom:5px;left:0;right:0;background:#536874;transform:scaleX(0);transition:transform .18s}
+.nav a[aria-current="location"]{color:#263c4b;font-weight:700}
+.nav a[aria-current="location"]:after,.nav a:hover:after{transform:scaleX(1)}
+.nav a:hover{text-decoration:none}
+.detail-page{padding-top:clamp(26px,4vw,44px)}
+.detail-art{border:0}
+.detail-block summary{min-height:44px}
+@media(max-width:700px){.header-inner{padding-block:10px 4px;min-height:0}.brand{width:150px;margin-bottom:2px}.nav{gap:0;justify-content:space-between;font-size:10px;letter-spacing:.025em}.nav a{min-height:38px;padding:7px 0}.nav a:after{bottom:3px}.detail-page{padding-top:24px}}
+@media(max-width:350px){.nav{font-size:9px;letter-spacing:0}}
